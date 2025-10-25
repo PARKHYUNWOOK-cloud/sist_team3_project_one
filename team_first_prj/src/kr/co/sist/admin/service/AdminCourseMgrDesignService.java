@@ -46,7 +46,7 @@ public class AdminCourseMgrDesignService {
 		
 	}//searchProfessor
 	
-	public List<CourseMgrDTO> searchCourse(int Coursenum) {
+	public CourseMgrDTO searchOneCourse(int Coursenum) {
 		
 		CourseMgrDTO cmDTO = null;
 		List<CourseMgrDTO> list = new ArrayList<CourseMgrDTO>();

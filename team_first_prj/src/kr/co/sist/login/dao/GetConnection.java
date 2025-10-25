@@ -40,7 +40,7 @@ public class GetConnection {
 			
 			String userHome = System.getProperty("user.home");
 			File file = new File(userHome+"\\git\\sist_team3_project_one\\team_first_prj\\src\\properties\\database.properties");
-				System.out.println(userHome);
+	
 			if(!file.exists()) {
 				throw new IOException("properties가 지정된 위치에 존재하지 않습니다.");
 			}
