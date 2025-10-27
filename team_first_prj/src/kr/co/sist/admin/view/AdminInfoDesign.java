@@ -3,6 +3,7 @@ package kr.co.sist.admin.view;
 import java.awt.Font;
 
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 
 import kr.co.sist.admin.controller.AdminInfoDesignEvt;
@@ -27,7 +28,7 @@ public class AdminInfoDesign extends JFrame {
 		jbtnAllStuMgr.setFont(font);
 		jbtnSubjectMgr.setFont(font);
 		jbtnScoreMgr.setFont(font);
-
+ 
 		setLayout(null);
 
 		AdminInfoDesignEvt aide = new AdminInfoDesignEvt(this);
@@ -40,7 +41,7 @@ public class AdminInfoDesign extends JFrame {
 		addWindowListener(aide);
 		
 		
-
+		
 		
 		jbtnStuMgr.setBounds(120, 35, 140, 50);
 		jbtnCourseMgr.setBounds(120, jbtnStuMgr.getY() + 70, jbtnStuMgr.getWidth(), jbtnStuMgr.getHeight());

@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.sql.SQLException;
 
 import javax.swing.JOptionPane;
 
@@ -23,8 +24,7 @@ public class ProfAddDialogEvt extends WindowAdapter implements ActionListener{
 	@Override
 	public void actionPerformed(ActionEvent ae) {
 		if(ae.getSource() == pad.getJbtnAdd()) {
-			System.out.println("교수관리 - 추가");
-			addProcess();
+				addProcess();
 		}//end if 
 		if(ae.getSource() == pad.getJbtnClose()) {
 			closeProcess();
@@ -43,7 +43,7 @@ public class ProfAddDialogEvt extends WindowAdapter implements ActionListener{
 		String profName= pad.getJtfProName().getText().trim();
 		String profTel = pad.getJtfProTel().getText().trim();
 		
-		//msg Default 
+		
 		String msg = "이름과 전화번호를 모두 입력해주세요!"; 
 		
 		//이름, 전화번호가 적혀져 있는 내용이 없다면 

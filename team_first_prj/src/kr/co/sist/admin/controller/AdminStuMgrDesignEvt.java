@@ -23,11 +23,14 @@ public class AdminStuMgrDesignEvt extends WindowAdapter implements ActionListene
 	private AdminStuMgrService asms;
 	private List<StudentDTO> listStuData;
 	private int selectedNum =-1;
+	private int maxRow;
+	
 	
 	public AdminStuMgrDesignEvt(AdminStuMgrDesign asmd) {
 		this.asmd=asmd;
 		asms=new AdminStuMgrService();
 		searchAllStu();
+		maxRow=asmd.getJtStuMgr().getRowCount();
 	}//AdminStuMgrDesign
 
 	@Override
@@ -38,9 +41,11 @@ public class AdminStuMgrDesignEvt extends WindowAdapter implements ActionListene
 			
 				searchProcess();
 			}catch (NumberFormatException ne) {
-//				JOptionPane.showMessageDialog(asmd, "숫자만 입력해주세요.");
-				asmd.getJtfStuNum().setText("");
-				searchAllStu();
+				if (asmd.getJtStuMgr().getRowCount()!=maxRow) {
+					searchAllStu();
+				}else {
+					JOptionPane.showMessageDialog(asmd, "숫자만 입력해주세요.");
+				}//end else
 			
 			}catch (NullPointerException e) {
 				JOptionPane.showMessageDialog(asmd, "존재하지 않는 회원입니다.");

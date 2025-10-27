@@ -1,6 +1,7 @@
 package kr.co.sist.admin.view;
 
 import java.awt.Font;
+import java.time.LocalDate;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
@@ -12,7 +13,6 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumnModel;
 
 import kr.co.sist.admin.controller.AdminCourseMgrDesignEvt;
 
@@ -47,17 +47,27 @@ public class AdminCourseMgrDesign extends JDialog {
 	jlblStartdate = new JLabel("시작일 :");
 	jlblEnddate = new JLabel("종료일 :");
 	jlblInputdata = new JLabel("등록일 :");
-	jlblInputdataData= new JLabel("");
+	
+	LocalDate today = LocalDate.now();
+	
+	jlblInputdataData= new JLabel(today.toString());
+	
 	jlblCourseCodeData = new JLabel("");
 	
 	jtfCourseName = new JTextField("");
 	jtfSearchCourse = new JTextField("");
 		
-	String[] years = "2024,2025,2026,2027".split(",");
-	String[] months = "1,2,3,4,5,6,7,8,9,10,11,12".split(",");
+	String[] years = "2025,2026,2027,2028,2029,2030".split(",");
+	String[] months = "01,02,03,04,05,06,07,08,09,10,11,12".split(",");
 	String[] days = new String[31];
 	for(int i = 0; i<31 ; i++) {
-		days[i]= i+1+"";
+//		days[i]= i+1+"";
+//		if(days[i].length()==1) {
+//			days[i]= "0"+days[i];
+		days[i]=String.format("%02d", i+1);
+		
+//		}//end if
+
 	}//end for 
 	dcbmProfName = new DefaultComboBoxModel<String>();
 	
@@ -69,6 +79,7 @@ public class AdminCourseMgrDesign extends JDialog {
 	dcbmEnddateY = new DefaultComboBoxModel<String>(years);
 	dcbmEnddateM = new DefaultComboBoxModel<String>(months);
 	dcbmEnddateD = new DefaultComboBoxModel<String>(days);
+	
 	
 	
 	jcbProfName = new JComboBox<String>(dcbmProfName);
@@ -111,11 +122,7 @@ public class AdminCourseMgrDesign extends JDialog {
 	jlblInputdata.setBounds(30,190,70,20);
 	
 	jlblInputdataData.setBounds(105,190,100,20);
-//	jlblProfName.setBounds(30,90,70,20);
-//	jlblStartdate.setBounds(30,115,70,20);
-//	jlblEnddate.setBounds(30,140,70,20);
-//	jlblInputdata.setBounds(30,165,70,20);
-//	jlblInputdataData.setBounds(100,165,100,20);
+
 	
 	
 	jtfCourseName.setBounds(105,65,100,20);
@@ -177,16 +184,20 @@ public class AdminCourseMgrDesign extends JDialog {
 	jbtnAdd.addActionListener(acmde);
 	jbtnDelete.addActionListener(acmde);
 	jbtnClose.addActionListener(acmde);
+	jtAdminCourseMgr.addMouseListener(acmde);
+	jcbProfName.addItemListener(acmde);
+	jcbStartdateM.addItemListener(acmde);
+	jcbEnddateM.addItemListener(acmde);
 	addWindowListener(acmde);
 	
 	setSize(600,300);
 	setLocationRelativeTo(null);
 	setResizable(false);
 	setVisible(true);
-//	setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		
 	}//AdminCourseMgrDesign
+	
 //	public static void main(String[] args) {
 //		new AdminCourseMgrDesign();
 //		
